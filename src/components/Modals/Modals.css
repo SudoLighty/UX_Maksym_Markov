@@ -1,0 +1,303 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--color-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn var(--transition-fast);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--color-bg-surface);
+  border: 1.5px solid var(--color-border-modal);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-modal);
+  padding: 21px 23px 23px;
+  animation: modalScaleIn var(--transition-base);
+}
+
+.modal-card--wide {
+  max-width: 480px;
+  border-color: var(--color-border);
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+}
+
+.modal-title--sm {
+  font-size: 17px;
+}
+
+.modal-subtitle {
+  margin: 6px 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-text-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.modal-close:hover {
+  background-color: var(--color-bg-sidebar);
+  color: var(--color-text-primary);
+}
+
+.modal-field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.modal-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  background-color: var(--color-bg-canvas);
+  border: 1.5px solid var(--color-brand);
+  border-radius: var(--radius-input);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.modal-input::selection {
+  background-color: var(--color-brand-soft);
+  color: var(--color-text-primary);
+}
+
+.modal-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(117, 82, 183, 0.15);
+}
+
+.modal-helper {
+  margin: 10px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.modal-helper--error {
+  color: var(--color-danger);
+}
+
+.modal-actions {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.modal-btn {
+  height: 32px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.modal-btn--secondary {
+  min-width: 88px;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-modal);
+  color: var(--color-text-secondary);
+}
+
+.modal-btn--secondary:hover {
+  background-color: var(--color-bg-sidebar);
+  color: var(--color-text-primary);
+}
+
+.modal-btn--primary {
+  min-width: 98px;
+  background-color: var(--color-brand);
+  color: var(--color-text-on-brand);
+}
+
+.modal-btn--primary:hover:not(:disabled) {
+  background-color: var(--color-brand-hover);
+}
+
+.modal-btn--danger {
+  min-width: 98px;
+  background-color: var(--color-danger-btn);
+  color: var(--color-text-on-brand);
+}
+
+.modal-btn--danger:hover {
+  background-color: var(--color-danger-btn-hover);
+}
+
+/* File Chooser specific styles */
+.file-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.file-option {
+  width: 100%;
+  min-height: 68px;
+  padding: 12px;
+  background-color: var(--color-bg-subtle);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.file-option--featured {
+  border-color: var(--color-border-brand-soft);
+}
+
+.file-option:hover {
+  border-color: var(--color-brand);
+  background-color: var(--color-brand-tint);
+}
+
+.file-option__apple-thumb {
+  width: 80px;
+  height: 40px;
+  background-color: var(--color-bg-preview);
+  border: 1.5px solid var(--color-border-preview);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.file-option__pdf-wrap {
+  width: 80px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.file-option__pdf-badge {
+  width: 31px;
+  height: 40px;
+  background-color: var(--color-brand-tint);
+  border: 1.5px solid var(--color-border-brand-soft);
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+
+.file-option__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.file-option__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.file-option__type {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.file-chooser__footer {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.file-chooser__formats {
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.file-chooser__browse-btn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-brand);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-brand-tint);
+  border: 1px solid var(--color-border-brand-soft);
+  transition: background-color var(--transition-fast);
+}
+
+.file-chooser__browse-btn:hover {
+  background-color: var(--color-brand-soft);
+}

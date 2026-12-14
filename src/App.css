@@ -1,0 +1,64 @@
+.atlas-shell {
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  background-color: var(--color-bg-canvas);
+  overflow: hidden;
+}
+
+.atlas-workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--color-bg-canvas);
+}
+
+.atlas-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.atlas-scroll-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 32px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.atlas-scroll-area--gallery {
+  padding-top: 24px;
+}
+
+.atlas-composer-dock {
+  padding: 12px 32px 24px;
+  background-color: var(--color-bg-canvas);
+  flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+  .atlas-scroll-area {
+    padding: 18px 20px 20px;
+  }
+
+  .atlas-composer-dock {
+    padding: 10px 20px 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .atlas-scroll-area {
+    padding: 14px 14px 16px;
+  }
+
+  .atlas-composer-dock {
+    padding: 8px 14px 14px;
+  }
+}
