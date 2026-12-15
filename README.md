@@ -70,7 +70,6 @@ src/
 > **Odkaz na video (YouTube – Unlisted, max. 3 minúty):**  
 > https://youtu.be/WgxZyDFDRoQ
 
-*(Odporúčaná osnova videa do 3 minút: 1. úvodný prehľad rozhrania Atlas → 2. hlavný scenár nahratia `apples.png` a odoslania promptu → 3. problémový scenár nahratia `document.pdf` a zobrazenie chyby `Invalid type of file!!!` → 4. premenovanie/zmazanie chatu, `New Chat`, `My images` a `Favorites` → 5. ukážka responzivity na mobile a klávesnicovej prístupnosti.)*
 
 ---
 
