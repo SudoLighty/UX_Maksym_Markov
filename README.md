@@ -82,7 +82,7 @@ src/
 
 ### Ktorý problém zostal nevyriešený
 - **Perzistencia dát a reálne spracovanie obrázkov na backende:** Prototyp funguje plne lokálne so simulovanými odpoveďami AI (`aiSimulator.ts`) a po obnovení stránky sa vráti do východiskového stavu. Skutočná detekcia objektov na ľubovoľnom používateľskom obrázku a trvalé ukladanie histórie chatov vyžadujú napojenie na backendové API a úložisko.
-- **Obmedzená správa tokenov:** Počítadlo *Tokens left* začína na `12 %` (pre rýchlu ukážku hraničného stavu) a pri každej odoslanej správe sa simulovane znižuje o `4 %`. Pri dosiahnutí `0 %` aplikácia zablokuje ďalšie odosielanie, zobrazí upozornenie *No tokens remaining!* a ponúkne tlačidlo na demo doplnenie tokenov bez reálneho účtovného systému.
+- **Obmedzená správa tokenov:** Počítadlo *Tokens left* začína na `16 %` (normálny stav) a pri každej odoslanej správe sa simulovane znižuje o `4 %`. Pri poklese na `15 %` a menej sa indikátor prepne do varovného stavu a pri dosiahnutí `0 %` aplikácia zablokuje ďalšie odosielanie a zobrazí upozornenie *No tokens remaining!* (obnovenie demo stavu prebieha obnovením stránky).
 
 ### Čo by som testoval alebo zmenil v ďalšej iterácii
 - **Používateľské testovanie na reálnych zariadeniach (mobil + desktop):** Overil by som zrozumiteľnosť kombinovaného výberu súboru (predvolené ukážkové súbory vs. tlačidlo *Browse device...*) a ergonomiu spodného composeru na malých dotykových obrazovkách.

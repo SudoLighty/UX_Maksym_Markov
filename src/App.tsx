@@ -29,7 +29,7 @@ export function App() {
   const [chats, setChats] = useState<ChatSession[]>(INITIAL_CHATS);
   const [activeChatId, setActiveChatId] = useState<string>(INITIAL_CHATS[0].id);
   const [activeView, setActiveView] = useState<ActiveView>('chat');
-  const [tokensLeft, setTokensLeft] = useState<number>(12);
+  const [tokensLeft, setTokensLeft] = useState<number>(16);
 
   const [prompt, setPrompt] = useState<string>('');
   const [attachment, setAttachment] = useState<ImageAttachment | null>(null);
@@ -157,7 +157,7 @@ export function App() {
       setErrorAlert({
         message: 'No tokens remaining!',
         detail:
-          'You have reached 0% tokens. Refill demo tokens in the sidebar to continue analyzing images.',
+          'You have used 100% of your workspace tokens for this session.',
       });
       return;
     }
@@ -211,7 +211,7 @@ export function App() {
           setErrorAlert({
             message: 'No tokens remaining!',
             detail:
-              'You have reached 0% tokens. Refill demo tokens in the sidebar to continue analyzing images.',
+              'You have used 100% of your workspace tokens for this session.',
           });
         }
         return next;
@@ -288,10 +288,6 @@ export function App() {
         activeChatId={activeChat?.id ?? null}
         activeView={activeView}
         tokensLeft={tokensLeft}
-        onRefillTokens={() => {
-          setTokensLeft(12);
-          setErrorAlert(null);
-        }}
         isOpenMobile={isMobileMenuOpen}
         onCloseMobile={() => setIsMobileMenuOpen(false)}
         onNewChat={handleNewChat}
