@@ -11,6 +11,7 @@ interface SidebarProps {
   activeChatId: string | null;
   activeView: ActiveView;
   tokensLeft: number;
+  onRefillTokens: () => void;
   isOpenMobile: boolean;
   onCloseMobile: () => void;
   onNewChat: () => void;
@@ -23,6 +24,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activeChatId,
   activeView,
   tokensLeft,
+  onRefillTokens,
   isOpenMobile,
   onCloseMobile,
   onNewChat,
@@ -198,7 +200,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="sidebar__tokens">
             <div className="sidebar__tokens-row">
               <span className="sidebar__tokens-label">Tokens left</span>
-              <span className="sidebar__tokens-value">{tokensLeft}%</span>
+              <span
+                className={`sidebar__tokens-value ${
+                  tokensLeft === 0
+                    ? 'sidebar__tokens-value--empty'
+                    : tokensLeft <= 12
+                      ? 'sidebar__tokens-value--low'
+                      : ''
+                }`}
+              >
+                {tokensLeft}%
+              </span>
             </div>
             <div
               className="sidebar__tokens-track"
@@ -209,10 +221,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
               aria-valuemax={100}
             >
               <div
-                className="sidebar__tokens-fill"
+                className={`sidebar__tokens-fill ${
+                  tokensLeft <= 12 ? 'sidebar__tokens-fill--low' : ''
+                }`}
                 style={{ width: `${Math.max(0, Math.min(100, tokensLeft))}%` }}
               />
             </div>
+            {tokensLeft === 0 && (
+              <button
+                type="button"
+                className="sidebar__refill-btn"
+                onClick={onRefillTokens}
+              >
+                Refill demo tokens (12%)
+              </button>
+            )}
           </div>
         </footer>
       </aside>
